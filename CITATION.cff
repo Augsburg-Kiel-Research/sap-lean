@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the version of the Lean formalization you use."
+title: "Approximation and hardness for uniform storage allocation in Lean"
+authors:
+  - family-names: Jansen
+    given-names: Klaus
+    affiliation: Kiel University
+  - family-names: Mömke
+    given-names: Tobias
+    affiliation: University of Augsburg
+    orcid: "https://orcid.org/0000-0002-2509-6972"
+license: Apache-2.0
+repository-code: "https://github.com/Augsburg-Kiel-Research/sap-lean"
+keywords:
+  - uniform storage allocation
+  - approximation algorithms
+  - hardness of approximation
+  - Lean 4

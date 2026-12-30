@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Approximation and hardness for uniform storage allocation"
+  authors: ["Klaus Jansen", "Tobias Mömke"]
+  responsible_maintainers: ["Tobias Mömke"]
+  license: Apache-2.0
+  description: >-
+    Each task has a lifetime, a height and a profit. Selecting it requires
+    reserving a fixed interval of addresses throughout its lifetime. We seek
+    a maximum-profit packing within a uniform capacity. For binary rational
+    data we prove that a deterministic polynomial-time algorithm achieves
+    an approximation factor of 3/2 − 2⁻¹²⁸ at the given capacity. It returns
+    rational addresses and competes with every feasible packing at real
+    addresses. We also prove NP-hardness of approximation within 168/167
+    and, more generally, within every fixed real factor ρ with
+    1 ≤ ρ < 1107412/1100819. This holds for polynomially bounded positive
+    integer heights, profits and capacity and a linear number of time slots.
+    Even a polynomial-time algorithm returning only the selected tasks
+    with such a guarantee would imply P = NP.
+classification:
+  arxiv: [cs.DS, cs.CC, math.CO]
+  msc2020: [68W25, 68Q17, 90C27]
+sources:
+  - title: "Approximation and hardness for uniform storage allocation"
+    relationship: formalizes
+    location: "README.md, section “Palomar statements”, and Challenge.lean, namespace SAP.Palomar"
+    note: >-
+      Tobias Mömke supplied the mathematical arguments for both results.
+      The four declarations state the approximation guarantee, the full
+      hardness range, the special case 168/167 and the consequence for P versus NP.
+  - title: "Approximation algorithms for the storage allocation problem on a path"
+    authors: ["Klaus Jansen"]
+    id: "https://hexagonmath.org/2612.03485v1"
+    type: paper
+    relationship: background
+    note: "The upper bound starts from the three comparisons for the quasipolynomial algorithm."
+  - title: "Offline dynamic storage allocation: an EPTAS and bounds for small requests"
+    authors: ["Klaus Jansen", "Tobias Mömke"]
+    id: "https://hexagonmath.org/2612.11505v1"
+    type: paper
+    relationship: background
+    note: "The small-task placement step uses the dynamic storage allocation bound."
+  - title: "A PTAS for Maximum-Weight Independent Set of Rectangles"
+    authors: ["Sándor Kisfaludi-Bak"]
+    id: "https://hexagonmath.org/2612.07260v1"
+    type: paper
+    relationship: background
+    note: "The grid dissection theorem supplies a bounded-width decomposition for the third comparison."
+  - title: "The Unique Games Theorem"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/Computability/UniqueGames"
+    type: other
+    relationship: background
+    note: "Theorem 11 in OpenAI’s Lean formalization provides the polynomial gap reduction used in the hardness proof."
+related_formalizations:
+  - id: "https://github.com/Augsburg-Kiel-Research/dsa-lean/tree/c280169a32f0ffd0b678c55d20e3fd4636997c6f"
+    relationship: builds-on
+    note: >-
+      The repository includes 72 unmodified DSA modules covering the model,
+      load, packing, sweeps and the multitape implementation of small-task placement.
+      The SAP algorithms add task selection, profit and a fixed capacity.
+  - id: "https://github.com/kbsandor/RectangleIndependentSet/tree/1104a8087556161b2c4d708623ab0db4fba1ef2e/Rectangles"
+    relationship: adapts
+    note: "The Lean 4.37 port supplies grid dissection and layering. SAPKB transfers these to storage allocation."
+  - id: "https://github.com/EdouardBonnet/lax-263307/tree/68b2d26aa2075e2ef80fd9d355ea748d2a818fd1/concepts"
+    relationship: adapts
+    note: "Weighted independent set definitions used in the dissection development."
+  - id: "https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/Computability/UniqueGames"
+    relationship: adapts
+    note: >-
+      The port includes the full proof needed for OAI.UniqueGamesTheorem.theorem11.
+      The SAP reduction and the machine and encoding conversions are proved here.
+  - id: "https://github.com/cslib-community/cslib-frontier/tree/f18cfe4f675c142f9502e3cc33191ad2d4212ee0"
+    relationship: builds-on
+    note: >-
+      The Solution uses the multitape complexity library. The Challenge
+      spells out the binary encodings and polynomial bounds using CSLib.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.37.0, Mathlib, CSLib and CSLib Frontier
+      prompting_notes: >-
+        Under Tobias Mömke’s direction, AI agents implemented the SAP
+        definitions, algorithms, proofs and tests, ported the imported
+        proofs and prepared the standalone statements.
+review:
+  status: agent-reviewed
+  notes: >-
+    AI-assisted checks covered the theorem statements, input encodings,
+    proof dependencies and axiom use. No independent human
+    review of the Lean formalization is claimed.
+status:
+  scope: >-
+    Both main theorems, including the binary running time, the explicit
+    approximation factor, and the full interval of hardness factors.
+    The Solution also proves the consequence for algorithms returning
+    only a feasible selection on the restricted integer instances.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: SAP.Palomar.approximation
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: SAP.Palomar.np_hard
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: SAP.Palomar.np_hard_168
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: SAP.Palomar.inapproximability
+      file: Solution.lean
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    Half-open lifetimes have rational endpoints. Consecutive integer
+    endpoints encode individual slots. The approximation includes empty
+    instances, zero profits, and repeated records. The fixed dissection
+    width is obtained by existence and the degree of the polynomial
+    remains unspecified. Hardness is expressed by a promise problem
+    with a rational profit threshold. The four placeholders in Challenge
+    serve only to specify the targets. No proof imports Challenge.

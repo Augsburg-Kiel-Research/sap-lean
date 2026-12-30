@@ -1,0 +1,63 @@
+Uniform storage allocation
+
+The DSA directory contains 72 unmodified Lean modules from the Apache 2.0
+formalization of offline dynamic storage allocation by Klaus Jansen and
+Tobias Mömke. The corresponding files are available at
+https://github.com/Augsburg-Kiel-Research/dsa-lean/tree/c280169a32f0ffd0b678c55d20e3fd4636997c6f/DSA
+
+The audit and verification scripts adapt those from the same project.
+The following attribution applies to these components.
+
+Offline dynamic storage allocation
+Copyright 2026 Klaus Jansen and Tobias Mömke
+
+The mathematical source for the DSA modules is Klaus Jansen and Tobias
+Mömke, "Offline dynamic storage allocation: an EPTAS and bounds for
+small requests", Hexagon 2612.11505v1, 29 December 2026.
+https://hexagonmath.org/2612.11505v1
+
+The machine framework in DSA/Machine.lean adapts the Apache-2.0
+multitape construction of Morteza Alimi, Jarosław Byrka and Tobias Mömke,
+Uniform/Frontier/Tidy.lean, from
+https://github.com/Alimi-Moemke-Research/wtap-lean/tree/6df0fc79ac653f3561065491e1ebe4af4421e2c4
+The modification tracks the parameter dependence separately from the
+polynomial in the input length.
+
+Rectangle dissection
+
+Lax610153 and Lax610153Proofs adapt portions of Sándor Kisfaludi-Bak's
+"A PTAS for Maximum-Weight Independent Set of Rectangles", Hexagon
+2612.07260v1. The source identifies GPT-6.3 Astra and GPT-6.2 Sol as
+the formalizers of the Lax submission. The code is from the Apache 2.0
+licensed Rectangles directory at
+https://github.com/kbsandor/RectangleIndependentSet/tree/1104a8087556161b2c4d708623ab0db4fba1ef2e/Rectangles
+https://laxarchive.org/lax-610153/index.html
+
+Lax263307/WeightedIndependentSet.lean adapts the Apache 2.0 licensed
+weighted independent set definitions from
+https://github.com/EdouardBonnet/lax-263307/tree/68b2d26aa2075e2ef80fd9d355ea748d2a818fd1/concepts
+
+The adaptations use Lean 4.37's module system and updated Mathlib names,
+imports and proofs. Only the required modules are included. Standalone
+axiomatic statements from the original declaration map are not imported.
+SAPKB contains the new transfer proofs for storage allocation.
+
+Unique Games
+
+OAI contains the transitive dependencies of the binary Unique Games
+theorem in OpenAI's Apache 2.0 licensed math repository.
+https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/Computability/UniqueGames
+The Lean 4.37 compatibility changes are listed in OAI/README.md.
+SAP/LowerUGContract.lean uses the upstream model. SAPUG.lean applies
+the proved theorem to the storage allocation reduction.
+
+Palomar statements
+
+The standalone definitions in Challenge.lean and Solution.lean adapt the
+task and machine interfaces of the DSA formalization credited above.
+The binary encodings adapt IntBinary.lean and Rat.lean in CSLib Frontier
+under Apache 2.0. Copyright (c) 2026 Samuel Schlesinger and Christian
+Reitwiessner. The authors include Karn Seth.
+https://github.com/cslib-community/cslib-frontier/tree/f18cfe4f675c142f9502e3cc33191ad2d4212ee0/CslibFrontier/Computability/Machines/Turing/MultiTape/Encodings
+The standalone definitions use CSLib's binary encodings and give a direct
+proof of injectivity for the integer encoding.
