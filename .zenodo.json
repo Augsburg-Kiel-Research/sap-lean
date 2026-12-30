@@ -1,0 +1,29 @@
+{
+  "title": "Approximation and hardness for uniform storage allocation in Lean",
+  "creators": [
+    {
+      "name": "Jansen, Klaus",
+      "affiliation": "Kiel University"
+    },
+    {
+      "name": "Mömke, Tobias",
+      "affiliation": "University of Augsburg",
+      "orcid": "0000-0002-2509-6972"
+    }
+  ],
+  "description": "<p>In uniform storage allocation, each task has a lifetime, a height and a profit. Selecting a task requires reserving a fixed interval of addresses throughout its lifetime. The goal is to maximize the total profit of the selected tasks within a given capacity.</p><p>We prove in Lean 4 that a deterministic polynomial-time algorithm achieves an approximation factor of 3/2 − 2⁻¹²⁸ at the original capacity. For binary rational inputs, the algorithm returns rational addresses and competes with every feasible packing at real addresses. The running-time proof counts steps of a multitape Turing machine in terms of the binary input length.</p><p>We also prove NP-hardness of approximation within every fixed factor ρ satisfying 1 ≤ ρ &lt; 1107412/1100819, including 168/167. The hardness result holds for polynomially bounded positive integer heights, profits and capacity, with a linear number of time slots.</p>",
+  "upload_type": "software",
+  "license": "apache-2.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "uniform storage allocation",
+    "approximation algorithms",
+    "hardness of approximation",
+    "Lean 4",
+    "formal verification",
+    "combinatorial optimization",
+    "NP-hardness",
+    "multitape Turing machines"
+  ]
+}
